@@ -1,0 +1,87 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+
+.header {
+  background: v.$bg-surface;
+  border-bottom: 1px solid v.$border-color;
+  padding: v.$gap-md 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: v.$gap-sm;
+
+  &__title {
+    font-size: m.rem(19);
+    color: v.$color-accent;
+  }
+
+  &__env,
+  &__status {
+    display: block;
+    font-size: m.rem(13);
+    color: v.$text-muted;
+  }
+}
+
+.main {
+  max-width: 960px;
+  margin: 1.5rem auto;
+  padding: 0 v.$gap-md;
+  display: flex;
+  flex-direction: column;
+  gap: v.$gap-md;
+
+  @include m.respond-from(v.$bp-tablet) {
+    margin-top: 2rem;
+  }
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: v.$gap-sm;
+  background: v.$bg-surface;
+  padding: v.$gap-md;
+  border-radius: v.$radius-lg;
+  border: 1px solid v.$border-color;
+
+  &__input {
+    flex: 1;
+    min-width: 200px;
+    padding: 0.55rem 0.8rem;
+    border-radius: v.$radius-md;
+    border: 1px solid v.$border-control;
+    background: v.$bg-page;
+    color: #fff;
+  }
+}
+
+.btn {
+  padding: 0.55rem 0.9rem;
+  border-radius: v.$radius-md;
+  border: 1px solid v.$border-control;
+  background: v.$bg-surface;
+  color: #fff;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    border-color: v.$color-accent;
+    color: v.$color-accent;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &--danger:hover:not(:disabled) {
+    border-color: v.$color-danger;
+    color: v.$color-danger;
+  }
+}
+
+.center {
+  text-align: center;
+  margin-top: v.$gap-sm;
+}

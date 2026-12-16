@@ -1,0 +1,84 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+
+.state {
+  background: v.$bg-surface;
+  border: 1px solid v.$border-color;
+  border-radius: v.$radius-lg;
+  padding: 2rem;
+  text-align: center;
+
+  &--error {
+    border-color: v.$color-danger;
+    color: v.$color-danger;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: v.$gap-md;
+}
+
+.card {
+  background: v.$bg-surface;
+  border: 1px solid v.$border-color;
+  border-radius: v.$radius-lg;
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: v.$gap-sm;
+
+  small {
+    color: v.$text-muted;
+  }
+
+  h2 {
+    font-size: m.rem(16);
+    text-transform: capitalize;
+  }
+
+  p {
+    font-size: m.rem(14);
+    color: v.$text-secondary;
+    flex: 1;
+  }
+}
+
+.details {
+  background: v.$bg-surface;
+  border: 2px solid v.$color-accent;
+  border-radius: v.$radius-lg;
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  li {
+    background: v.$bg-page;
+    padding: 0.6rem;
+    border-radius: 0.4rem;
+    font-size: m.rem(13);
+  }
+}
+
+.benchmark {
+  background: v.$bg-surface;
+  border: 1px dashed v.$color-accent;
+  padding: 0.75rem v.$gap-md;
+  border-radius: v.$radius-md;
+  font-size: m.rem(14);
+}
