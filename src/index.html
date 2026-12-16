@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог публікацій (Vite + SCSS) — ЛР5</title>
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1 class="header__title">Каталог публікацій (REST API)</h1>
+      <small id="env-info" class="header__env"></small>
+    </div>
+    <span id="cache-status" class="header__status">Завантаження...</span>
+  </header>
+
+  <main class="main">
+    <div class="toolbar">
+      <input type="search" id="search-input" class="toolbar__input" placeholder="Пошук публікацій за назвою...">
+      <button type="button" id="benchmark-btn" class="btn">Тест Promise.all</button>
+      <button type="button" id="cors-test-btn" class="btn">Тест CORS</button>
+      <button type="button" id="test-404-btn" class="btn btn--danger">Тест 404</button>
+    </div>
+
+    <div id="benchmark-output" class="benchmark" hidden></div>
+    <section id="details-panel" class="details" hidden></section>
+
+    <div id="state-loading" class="state">Завантаження публікацій...</div>
+
+    <div id="state-error" class="state state--error" hidden>
+      <p id="error-message">Помилка завантаження</p>
+      <button type="button" id="retry-btn" class="btn">Повторити</button>
+    </div>
+
+    <div id="state-empty" class="state" hidden>За вашим запитом публікацій не знайдено.</div>
+
+    <section id="posts-grid" class="grid" hidden></section>
+
+    <div class="center">
+      <button type="button" id="load-more-btn" class="btn">Показати ще</button>
+    </div>
+  </main>
+</body>
+</html>
