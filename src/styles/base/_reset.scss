@@ -1,0 +1,18 @@
+@use '../abstracts/variables' as v;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background: v.$bg-page;
+  color: v.$text-primary;
+  line-height: 1.5;
+}
+
+[hidden] {
+  display: none !important;
+}
