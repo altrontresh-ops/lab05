@@ -1,26 +1,29 @@
 {
   "name": "web-lab5",
   "version": "1.0.0",
-  "description": "Catalog app built with Vite, SCSS and PostCSS",
-  "author": "Student",
+  "description": "Каталог публікацій (REST API) — ЛР6 (Vite + SCSS + PostCSS + Biome + TypeScript 6.0)",
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=26"
+    "node": ">=22.0.0"
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "lint": "biome lint .",
-    "lint:fix": "biome check --write .",
-    "format": "biome format --write ."
+    "typecheck": "tsc -b --noEmit",
+    "typecheck:watch": "tsc -b --noEmit --watch",
+    "lint": "biome check src",
+    "lint:fix": "biome check --write src",
+    "format": "biome format --write src"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
-    "autoprefixer": "^10.7.1",
-    "postcss": "^8.5.35",
-    "sass": "^1.109.0",
+    "@biomejs/biome": "^2.4.12",
+    "@types/node": "^22.0.0",
+    "autoprefixer": "^10.4.27",
+    "postcss": "^8.5.10",
+    "sass": "^1.108.2",
+    "typescript": "~6.0.3",
     "vite": "^8.4.4"
   }
 }
